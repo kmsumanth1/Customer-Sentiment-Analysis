@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 
+const API = import.meta.env.VITE_API_URL || "";
+
 const COLORS = {
   positive: "#16a36a",
   neutral: "#e59a32",
@@ -53,7 +55,7 @@ function SingleReview() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/predict", {
+      const res = await fetch(`${API}/api/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text }),
@@ -139,7 +141,7 @@ function BatchUpload() {
     form.append("file", file);
 
     try {
-      const res = await fetch("/api/predict/csv", {
+      const res = await fetch(`${API}/api/predict/csv`, {
         method: "POST",
         body: form,
       });
@@ -283,7 +285,7 @@ function ModelInfo() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/api/metrics")
+    fetch(`${API}/api/metrics`)
       .then((r) => {
         if (!r.ok) throw new Error("Unable to fetch model metrics");
         return r.json();
