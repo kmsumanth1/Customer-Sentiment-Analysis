@@ -1,0 +1,51 @@
+{
+  "samples": 231,
+  "class_distribution": {
+    "positive": 170,
+    "negative": 39,
+    "neutral": 22
+  },
+  "holdout_accuracy": 0.8298,
+  "holdout_macro_f1": 0.5597,
+  "cv_accuracy": 0.8312,
+  "cv_macro_f1": 0.5566,
+  "top_words": {
+    "negative": [
+      "worst",
+      "not",
+      "ok ok",
+      "not good",
+      "please",
+      "waste",
+      "buy",
+      "ni",
+      "ni no",
+      "bad"
+    ],
+    "neutral": [
+      "average",
+      "fantastic super",
+      "poor",
+      "poor poor",
+      "average average",
+      "fantastic",
+      "rear camera",
+      "clarity",
+      "all",
+      "rear"
+    ],
+    "positive": [
+      "nice",
+      "best",
+      "good",
+      "awesome",
+      "phone",
+      "product",
+      "love",
+      "battery",
+      "excellent",
+      "best phone"
+    ]
+  },
+  "label_rule": "4-5 stars = positive, 3 = neutral, 1-2 = negative"
+}
